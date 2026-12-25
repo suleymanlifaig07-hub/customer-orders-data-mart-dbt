@@ -1,0 +1,18 @@
+version: 2
+
+exposures:
+  - name: customer_analytics_dashboard
+    label: Customer Analytics Dashboard
+    type: dashboard
+    maturity: low
+
+    description: >
+      Power BI dashboard analyzing customer orders,
+      lifetime value and customer distribution
+      using a CSV export of dim_customers.
+
+    depends_on:
+      - ref('dim_customers')
+
+    owner:
+      name: Faiq Suleymanli

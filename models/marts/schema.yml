@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Order-level fact table containing one row per order and aggregated payment amounts."
+
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Identifier of the customer who placed the order."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: order_date
+        description: "Date when the order was placed."
+
+      - name: status
+        description: "Current status of the order."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - placed
+                  - shipped
+                  - completed
+                  - return_pending
+                  - returned
+
+      - name: amount
+        description: "Total payment amount per order in cents. Zero if no payments exist."
+
+  - name: dim_customers
+    description: "Customer-level dimension containing one row per customer, order history and lifetime payments."
+
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        description: "Surrogate key generated using an MD5 hash."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: "Full name created by combining first and last names."
+
+      - name: first_order_date
+        description: "Earliest order date for the customer."
+
+      - name: most_recent_order_date
+        description: "Latest order date for the customer."
+
+      - name: number_of_orders
+        description: "Total number of orders placed by the customer."
+
+      - name: lifetime_value
+        description: "Sum of all order payment amounts for the customer in cents."
+
+

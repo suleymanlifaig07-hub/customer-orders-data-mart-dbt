@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer data. One row per customer."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: first_name
+        description: "Customer first name."
+
+      - name: last_name
+        description: "Customer last name."
+
+  - name: stg_orders
+    description: "Cleaned order data. One row per order."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Identifier of the customer who placed the order."
+
+      - name: order_date
+        description: "Date when the order was placed."
+
+      - name: status
+        description: "Current status of the order."
+
+  - name: stg_payments
+    description: "Cleaned payment data. One row per payment."
+    columns:
+      - name: payment_id
+        description: "Unique identifier for each payment."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: "Identifier of the associated order."
+
+      - name: payment_method
+        description: "Method used to make the payment."
+
+      - name: amount
+        description: "Payment amount stored in cents."
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
